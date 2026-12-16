@@ -50,10 +50,12 @@ db.serialize(() => {
 const authRoutes = require('./routes/auth');
 const transactionRoutes = require('./routes/transactions');
 const adminRoutes = require('./routes/admin');
+const webhookRoutes = require('./routes/webhooks');
 
 app.use('/api/auth', authRoutes);
 app.use('/api/transactions', transactionRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/webhooks', webhookRoutes);
 
 // ⚠️ Unsafe eval — arbitrary code execution risk
 app.post('/api/calculate', (req, res) => {
